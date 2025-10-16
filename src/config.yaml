@@ -1,0 +1,85 @@
+# Configuración de la simulación de red IoT Mesh
+# Este archivo puede ser usado para cargar configuraciones personalizadas
+
+simulation:
+  duration: 100.0  # segundos
+  random_seed: 42
+  
+network:
+  num_nodes: 10
+  topology_type: "distance_based"  # opciones: full_mesh, tree, random, distance_based
+  transmission_range: 300.0  # metros
+  area_size:
+    width: 1000.0
+    height: 1000.0
+
+roles:
+  border_routers: 1
+  leaders: 1
+  routers: 3
+  # El resto serán End Devices (calculado automáticamente)
+
+traffic:
+  packet_generation_rate: 0.5  # paquetes por segundo por nodo
+  generation_start: 5.0  # segundo en que inicia generación
+  generation_end: 90.0   # segundo en que termina generación
+  packet_size: 128  # bytes (no usado aún en simulación)
+  priority_distribution:
+    low: 0.7
+    medium: 0.2
+    high: 0.1
+
+routing:
+  algorithm: "simple"  # opciones: simple, dijkstra, aodv (futuro)
+  route_discovery_timeout: 5.0
+  max_hop_count: 10
+
+node_parameters:
+  end_device:
+    max_buffer_size: 10
+    processing_delay: 0.001  # segundos
+    energy_capacity: 1000  # mAh (no usado aún)
+  
+  router:
+    max_buffer_size: 50
+    processing_delay: 0.002
+    energy_capacity: 2000
+  
+  leader:
+    max_buffer_size: 100
+    processing_delay: 0.005
+    energy_capacity: 3000
+  
+  border_router:
+    max_buffer_size: 200
+    processing_delay: 0.003
+    energy_capacity: 5000
+
+failure_scenarios:
+  enabled: false
+  node_failure_probability: 0.01
+  failure_start_time: 50.0
+  recovery_enabled: true
+  recovery_time: 10.0
+
+metrics:
+  calculate_tmr: true
+  calculate_delay: true
+  calculate_throughput: true
+  calculate_energy: false
+  export_logs: true
+  export_format: "json"  # opciones: json, csv
+  export_path: "results/"
+
+visualization:
+  enabled: false
+  show_topology: true
+  show_packet_flow: true
+  update_interval: 1.0
+
+game_theory:
+  enabled: false
+  strategy_types: ["cooperative", "selfish", "adaptive"]
+  evolution_enabled: false
+  generation_count: 100
+  mutation_rate: 0.1
